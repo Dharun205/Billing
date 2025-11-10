@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSP DAIRY FARM KARUR - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section with Logo and Animations -->
+        <section class="hero-section">
+            <div class="hero-background">
+                <div class="floating-milk-drops">
+                    <div class="milk-drop drop1"></div>
+                    <div class="milk-drop drop2"></div>
+                    <div class="milk-drop drop3"></div>
+                    <div class="milk-drop drop4"></div>
+                    <div class="milk-drop drop5"></div>
+                </div>
+                <div class="farm-elements">
+                    <div class="farm-icon icon1">🐄</div>
+                    <div class="farm-icon icon2">🐃</div>
+                    <div class="farm-icon icon3">🌾</div>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="logo-container">
+                    <!-- VSP DAIRY FARM KARUR Logo -->
+                    <img src="images/logo.avif" alt="VSP DAIRY FARM KARUR Logo" class="logo-image" id="logoImg" onerror="handleLogoError();">
+                    <div class="logo-fallback" id="logoFallback" style="display: none;">
+                        <div class="logo-text">VSP</div>
+                        <div class="logo-subtitle">DAIRY FARM</div>
+                        <div class="logo-location">KARUR</div>
+                    </div>
+                </div>
+                
+                <h1 class="hero-title animate-fade-in">VSP DAIRY FARM KARUR</h1>
+                <p class="hero-subtitle animate-slide-up">Fresh Milk • Quality Assured • Trusted by Farmers</p>
+                <p class="hero-description animate-slide-up-delay">Track daily milk collection and generate monthly payment reports</p>
+                
+                <div class="hero-stats animate-fade-in-delay">
+                    <div class="stat-card">
+                        <div class="stat-icon">🥛</div>
+                        <div class="stat-number" id="totalLiters">0</div>
+                        <div class="stat-label">Total Liters</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍🌾</div>
+                        <div class="stat-number" id="totalFarmers">0</div>
+                        <div class="stat-label">Farmers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-number" id="totalEntries">0</div>
+                        <div class="stat-label">Entries</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="daily-entry.html">Daily Entry</a></li>
+                <li><a href="view-records.html">View Records</a></li>
+                <li><a href="monthly-report.html">Monthly Report</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <h2 class="page-title">Welcome to VSP DAIRY FARM KARUR</h2>
+            
+            <div class="content-wrapper">
+                <p class="intro-text">
+                    This system helps you track daily milk collection from farmers, manage cow and buffalo milk separately, 
+                    and generate monthly payment reports. All data is stored locally in your browser.
+                </p>
+                
+                <div class="feature-cards">
+                    <div class="feature-card card-1">
+                        <div class="feature-icon">📝</div>
+                        <h3>Daily Entry</h3>
+                        <p>Record morning and evening milk collection from farmers</p>
+                        <a href="daily-entry.html" class="btn btn-primary">Go to Daily Entry</a>
+                    </div>
+                    
+                    <div class="feature-card card-2">
+                        <div class="feature-icon">📋</div>
+                        <h3>View Records</h3>
+                        <p>View, edit, or delete daily entries with detailed breakdown</p>
+                        <a href="view-records.html" class="btn btn-primary">View Records</a>
+                    </div>
+                    
+                    <div class="feature-card card-3">
+                        <div class="feature-icon">📊</div>
+                        <h3>Monthly Report</h3>
+                        <p>Generate comprehensive monthly payment reports</p>
+                        <a href="monthly-report.html" class="btn btn-primary">Generate Report</a>
+                    </div>
+                    
+                    <div class="feature-card card-4">
+                        <div class="feature-icon">⚙️</div>
+                        <h3>Settings</h3>
+                        <p>Configure seasonal milk rates for each month</p>
+                        <a href="settings.html" class="btn btn-primary">Open Settings</a>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3 class="info-box-title">💡 Quick Start Guide</h3>
+                    <ol class="info-box-list">
+                        <li>Go to <strong>Settings</strong> and configure the milk rates for each month (rates can vary by season)</li>
+                        <li>Use <strong>Daily Entry</strong> to record morning and evening milk collection each day from farmers</li>
+                        <li>View all entries in <strong>View Records</strong> and edit or delete if needed</li>
+                        <li>At month end, go to <strong>Monthly Report</strong> to see payment totals for each farmer</li>
+                        <li>Print the report using your browser's print function (Ctrl+P or Cmd+P)</li>
+                    </ol>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Handle logo image error - try multiple formats
+        function handleLogoError() {
+            const logoImg = document.getElementById('logoImg');
+            const logoFallback = document.getElementById('logoFallback');
+            
+            // Try different image formats
+            const formats = ['logo.avif', 'logo.png', 'logo.jpg', 'logo.jpeg', 'logo.svg', 'logo.gif', 'logo.webp'];
+            let currentFormat = 0;
+            
+            function tryNextFormat() {
+                if (currentFormat < formats.length) {
+                    logoImg.src = 'images/' + formats[currentFormat];
+                    currentFormat++;
+                } else {
+                    // All formats failed, show fallback
+                    if (logoImg) logoImg.style.display = 'none';
+                    if (logoFallback) logoFallback.style.display = 'block';
+                }
+            }
+            
+            logoImg.onerror = tryNextFormat;
+            tryNextFormat();
+        }
+        
+        // Animate statistics on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const entries = getAllEntries();
+            const farmers = getUniqueFarmers();
+            
+            let totalLiters = 0;
+            entries.forEach(entry => {
+                const cowMilk = entry.cowMilk || ((entry.cowMilkMorning || 0) + (entry.cowMilkEvening || 0));
+                const buffaloMilk = entry.buffaloMilk || ((entry.buffaloMilkMorning || 0) + (entry.buffaloMilkEvening || 0));
+                totalLiters += cowMilk + buffaloMilk;
+            });
+            
+            animateValue('totalLiters', 0, totalLiters.toFixed(1), 2000);
+            animateValue('totalFarmers', 0, farmers.length, 1500);
+            animateValue('totalEntries', 0, entries.length, 1500);
+        });
+        
+        function animateValue(id, start, end, duration) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    element.textContent = end;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = current.toFixed(1);
+                }
+            }, 16);
+        }
+    </script>
+</body>
+</html>
